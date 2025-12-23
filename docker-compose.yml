@@ -1,0 +1,57 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+
+  producer1:
+    build:
+      context: ./producer
+    environment:
+      PRODUCER_ID: producer1
+    depends_on:
+      - rabbitmq
+
+  producer2:
+    build:
+      context: ./producer
+    environment:
+      PRODUCER_ID: producer2
+    depends_on:
+      - rabbitmq
+
+  consumer1:
+    build:
+      context: ./consumer
+    environment:
+      CONSUMER_ID: consumer1
+    depends_on:
+      - rabbitmq
+
+  consumer2:
+    build:
+      context: ./consumer
+    environment:
+      CONSUMER_ID: consumer2
+    depends_on:
+      - rabbitmq
+
+  consumer3:
+    build:
+      context: ./consumer
+    environment:
+      CONSUMER_ID: consumer3
+    depends_on:
+      - rabbitmq
+
+  consumer4:
+    build:
+      context: ./consumer
+    environment:
+      CONSUMER_ID: consumer4
+    depends_on:
+      - rabbitmq
